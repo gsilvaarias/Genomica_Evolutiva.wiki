@@ -31,117 +31,104 @@
 `head -n -<Num> <fileName>` | Imprime las primeras líneas del archivo. <br>Sin argumento imprime las 10 primeras líneas. <br>Añade **-n** para especificar el número de líneas <br>Añade **-n -** para imprimir todo lo que está por encima de este número de líneas. |
 | `tail <fileName>`
 `tail -n <Num> <fileName>`
-`tail -n +<Num> <fileName>` | Prints the last few lines of the file.  <br>Without argument it prints the last 10 lines. <br>Add **-n** to specify the number of lines. <br>Add **-n +** to print everything from that line till the end |
+`tail -n +<Num> <fileName>` | Imprime las últimas líneas del archivo.  <br>Sin argumento imprime las últimas 10 líneas. <br>Añada **-n** para especificar el número de líneas. <br>Añade **-n +** para imprimir todo desde esa línea hasta el final. |
 | `cut -f <num>`
 `cut -d ';' -f <num1>-<num2>`
-`cut -f <num>- <files>` | Print the indicated column(s). <br>By default columns are delimited by TABs. <br>Add **-d** to specify another delimiter. <br>Add **-** to specify an interval of columns or print all columns from num  to the end.|
-| `grep <pattern> <file>` | Pulls out lines from the file matching the pattern. |
+`cut -f <num>- <files>` | Imprima la(s) columna(s) indicada(s). <br>Por defecto, las columnas están delimitadas por TABs. <br>Añada **-d** para especificar otro delimitador. <br>Añada **-** para especificar un intervalo de columnas o imprimir todas las columnas desde num hasta el final.|
+| `grep <pattern> <file>` | Extrae las líneas del archivo que coinciden con el patrón. |
 | `wc <files>` 
-`wc -l <files></code>` | Word count on files. <br>Add **-l** to count the number of lines. |
-| `mkdir <dirName>` | Make directory. Creates a new directory inside the current directory. |
-| `cp <src> <dest>` | Copies file from source to destination. |
-| `scp <src> <user>@10.100.100.01:~/<destDirectory>` | Secure copy of files or directory to or from a remote directory. |
-| `mv <src> <dest>` | Moves the file from source to destination. If dest is a directory, this will move the src file into the dest directory. Otherwise, this will rename the file called src to a file called dest. |
+`wc <files></code>` | Recuento de palabras en los archivos. <br>Añade **-l** para contar el número de líneas. |
+| `mkdir <dirName>` | Crear carpeta. Crea una nueva carpeta dentro del directorio actual. |
+| `cp <source> <dest>` | Copia el archivo del origen al destino. |
+| `scp <src> <user>@10.100.100.01:~/<destDirectory>` | Copia segura de archivos o directorios hacia o desde un directorio remoto (cluster / servidor). |
+| `mv <src> <dest>` | Mueve el archivo del origen al destino. Si `dest` es un directorio, moverá el archivo `src` al directorio `dest`. En caso contrario, cambiará el nombre del archivo `src` por el de `dest`. |
 | `rm <fileName>`
 `rm *.txt` 
-`rm -r <dirName>` | Delete (**R**e**M**ove) fileName. <br>Delete (permanently) any file ending with ".txt". <br>Add **-r** to delete recursively a directory (i.e removes the directory and all the files it contains). |
-| `which` | Tells you where a program resides. |
-| `chmod +x <file>` | Makes a file executable. |
+`rm -r <dirName>` | Borrar (**R**e**M**ove) fileName. <br>Eliminar (permanentemente) cualquier archivo que termine en ".txt". <br>Añada **-r** para eliminar recursivamente una carpeta (es decir, elimina la carpeta y todos los archivos que contiene). |
+| `which` | Indica la carpeta donde se encuentra guardado un programa (el archivo ejecutable). |
+| `chmod +x <file>` | Hace ejecutable un archivo. |
 | `find .` 
-`find -type f .` | Finds all files in the current directory recursively. <br>Add -type f to limit to files only. <br>Add -name "pattern" to restrict files found to matching the pattern. |
-| `history` | Display command line history. |
+`find -type f .` | Busca todos los archivos del directorio actual de forma recursiva. <br>Añade -type f para limitar sólo a archivos. <br>Añada -name "patrón" para restringir los archivos encontrados a los que coincidan con el patrón. |
+| `history` | Mostrar el historial de la línea de comandos. |
 | `gzip <files>`
-`tar czvf <newArchiveName> <dirToBArchived>` | Compress files. <br>**C**ompress and Archive. |
+`tar czvf <newArchiveName> <dirToBArchived>` | Comprime archivos. <br>**C**omprimir y archivar. |
 | `gunzip <files.gz>` 
-`tar xzvf <archive>.tgz` | Decompress files. <br>e**X**tract from a tar'd and gzip'd archive to your filesystem.|
-| ` tar tzvf mydirectory.tgz` | List the content of an archive without extracting anything.|
+`tar xzvf <archive>.tgz` | Descomprimir archivos. <br>e**X**traer desde un archivo tar y gzip a su sistema de archivos. |
+| ` tar tzvf mydirectory.tgz` | Listar el contenido de un archivo sin extraer nada. |
 
 
-| Shortcut | Location |
+| Atajo | Ubicación |
 |---------|-------------|
-| **.** |The current directory, "here".|
-| **..** |The parent directory relative to here ("the directory above").|
-| **~** |Your home directory. Same as /home/<username>.|
-| * |Wildcard. Use alone for designating everything in the current directory.|
-| **[TAB]** |Auto-complete or propose possible solutions.|
+| **.** |El directorio actual, "aquí".|
+| **..** |El directorio padre relativo a aquí ("el directorio de arriba").|
+| **~** |Tu directorio personal. Igual que /homes/orionsan/<nombredeusuario>.|
+| * |Comodín. Utilícelo solo para designar todo lo que se encuentra en el directorio actual.|
+| **[TAB]** |Autocompletar o proponer posibles soluciones.|
 
-| Other symbols | Meaning |
+| Otros símbolos | Significado |
 |---------|-------------|
-|` command1 \| command2`|Pipe. Gives the output of command1 as an input to command2.|
-|` command > fileName` |Writes the output of the command in the file. <br>If the file does not exist, it will be created otherwise the existing file is **overwritten**. |
-|` command >> fileName` |Appends the output of the command to the file. <br>If the file does not exist, it will be created otherwise the output **will be appended** at the end of the existing file. |
+|` command1 \| command2`| "Pipe" (conducto). Toma la salida (resultado) del comando1 como datos de entrada al comando2.|
+|` command > fileName` | Escribe la salida del comando en el archivo. <br>Si el archivo no existe, se creará; de lo contrario, el archivo existente se **sobrescribirá**. |
+|` command >> fileName` | Añade la salida del comando al archivo (después de la última linea). <br>Si el archivo no existe, se creará; de lo contrario, la salida **se añadirá** al final del archivo existente. |
 
-## Examples, tutorials and exercises
+## Ejemplos, tutoriales y ejercicios
 
-[Bash scripting cheat sheet](https://devhints.io/bash)
+[Hoja de ayuda de secuencias de comandos Bash](https://devhints.io/bash)
 
-### Navigation
-Get back to your home directory using 4 different commands:
+### Navegación
+Vuelve a tu directorio de inicio utilizando 4 comandos diferentes:
 ```bash
-cd /etc #move away from your home directory
-cd #1) the easiest way to move back to your home directory 
-cd /etc #move away 
-cd ~ #2)quite easy too
-cd /usr/bin #move away
-cd /home/students/prk01  #3)a bit more complicated but absolute and independent of login
-pwd #just checking!
-cd Documents #move away
-cd .. #4)nice but relative
+cd #1) la forma más fácil de volver a su directorio de inicio 
+cd ~ #2) bastante fácil también
+cd $HOME #3) sencillo y explícito
+cd /homes/orionsan/username  #4)un poco más complicado, pero absoluto
 ```
-### More about files
-Issue a command that will list the contents of your home directory including hidden files and directories:
-```bahs
+### Más sobre archivos
+Emita un comando que listará el contenido de su directorio personal, incluidos los archivos y directorios ocultos:
+```bash
 ls -a
-ls -la #to get some more information
-ls -a * #Did you notice the difference?
+ls -la #para obtener más información
 ```
 
-### Manual Pages
+### Páginas del manual
 
 [ls](http://man7.org/linux/man-pages/man1/ls.1.html)
 
-* man pages are your friend
-* This wiki is your friend
-* Internet is your friend
-> ... ok
+* las páginas "man" son tus amigas
+* Esta wiki es tu amiga
+* Internet es tu amigo 24/7
 
-### File Manipulation
 
-Create a directory, files in that directory, move rename...
+### Manipulación de archivos
+
+Crear un directorio, archivos en ese directorio, mover renombrar...
 ```bash
-cd ~      #make sure that you are in your home directory!
-mkdir sandBox      #create a directory to play with
-mkdir sandBox/Documents sandBox/Downloads      #create directories inside that new directory
-touch sandBox/camelCase      #create files inside that directory
-cd sandBox      #go to the new directory to be more comfortable....
-ls      #check from time to time that you are doing things correctly.
-touch under_score_case Documents/favouriteDoc
+cd ~                                        # asegúrese de que se encuentra en su carpeta de personal
+mkdir sandBox                               # crear una carpeta para jugar
+mkdir sandBox/docs sandBox/pics             # crear carpetas dentro de esa nueva carpeta
+touch sandBox/mi_archivo.txt                # crear archivos dentro de esa carpeta
+cd sandBox                                  # ir a la nueva carpeta para estar más cómodo (escribir comandos mas cortos) ...
+ls                                          # compruebe de vez en cuando que está haciendo las cosas correctamente
 ```
 
-Go back to your home directory and from there copy a file from one of your subdirectories into the initial directory you created...
+Vuelve a tu directorio personal y desde allí copia un archivo de uno de tus subdirectorios en el directorio inicial que creaste...
 ```bash
-cd      #go back to your home directory
-cp sandBox/camelCase sandBox/Documents     #copy files from the new directory to one of the subdirectories
-mv sandBox/Documents/camelCase sandBox/Documents/CamelCase     #rename the file
-mv sandBox/under_score_case sandBox/Documents/underscore       #move and rename a file in one go
+cd                                                         # vuelva a su directorio de inicio
+cp sandBox/mi_archivo.txt sandBox/docs                     # copiar archivos dela nueva carpeta a uno de las subcarpetas
+mv sandBox/docs/mi_archivo.txt sandBox/docs/lista1.txt     # cambiar el nombre del archivo
+mv sandBox/mi_archivo.txt sandBox/docs/lista2.txt          # mover y renombrar un archivo en un solo paso
 ```
 
 
-
-
-## Good online tutorials for exercise
+## Buenos tutoriales en línea para hacer ejercicios
 
  
-  * [Unix tutorial for beginners](http://www.ee.surrey.ac.uk/Teaching/Unix/)
-  * [Explained tutorial - By William Shotts](http://linuxcommand.org/lc3_learning_the_shell.php)
-  * [Tutorial with online terminal (obligatory FREE registration)](https://www.codecademy.com/learn/learn-the-command-line)
+  * [Tutorial de Unix para principiantes](http://www.ee.surrey.ac.uk/Teaching/Unix/)
+  * [Tutorial explicativo - By William Shotts](http://linuxcommand.org/lc3_learning_the_shell.php)
+  * [Tutorial con terminal en línea (inscripción GRATUITA obligatoria)](https://www.codecademy.com/learn/learn-the-command-line)
 
 
-For more advanced students - with basic scripting (pipes, loops, regex etc):
-  * [Explained tutorial - By Ryan Chadwick](http://ryanstutorials.net/linuxtutorial/navigation.php)
-  * [Explained tutorial on software carpentry](http://swcarpentry.github.io/shell-novice/index.html)
-  * [Tutorial on basic regular expressions](https://www.digitalocean.com/community/tutorials/using-grep-regular-expressions-to-search-for-text-patterns-in-linux)<br>/data/proj/teaching/NGS_course/Data/NGSold/RegEx_turorial/GNU.txt <br>You can use this is the file for this tutorial`
-
-
-## Vi Editor 
-For a great tutorial to vi, type the command ''vimtutor'' on the cluster and follow the instructions carefully!
+Para estudiantes más avanzados - con scripting básico (pipes, loops, regex, etc...):
+  * [Tutorial explicativo - By Ryan Chadwick](http://ryanstutorials.net/linuxtutorial/navigation.php)
+  * [Tutorial explicado sobre carpintería informática](http://swcarpentry.github.io/shell-novice/index.html)
+  * [Tutorial sobre expresiones regulares básicas](https://www.digitalocean.com/community/tutorials/using-grep-regular-expressions-to-search-for-text-patterns-in-linux)<br>Utiliza este archivo[GNU.txt] para este tutorial`
