@@ -131,4 +131,4 @@ mv sandBox/mi_archivo.txt sandBox/docs/lista2.txt          # mover y renombrar u
 Para estudiantes más avanzados - con scripting básico (pipes, loops, regex, etc...):
   * [Tutorial explicativo - By Ryan Chadwick](http://ryanstutorials.net/linuxtutorial/navigation.php)
   * [Tutorial explicado sobre carpintería informática](http://swcarpentry.github.io/shell-novice/index.html)
-  * [Tutorial sobre expresiones regulares básicas](https://www.digitalocean.com/community/tutorials/using-grep-regular-expressions-to-search-for-text-patterns-in-linux)<br>Utiliza este archivo[GNU.txt] para este tutorial`
+  * [Tutorial sobre expresiones regulares básicas](https://www.digitalocean.com/community/tutorials/using-grep-regular-expressions-to-search-for-text-patterns-in-linux). Utiliza el archivo [GNU.txt](https://github.com/gsilvaarias/GenEvo_2024-1/blob/main/files/GNU.txt) para este tutorial.`
