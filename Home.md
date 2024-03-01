@@ -7,7 +7,7 @@ Lugar: Sala de Cómputo 210 Biología Edificio 421
 
 ### Descripción del curso
 
-En la última década la genómica evolutiva se ha convertido en un campo interdisciplinario de mucho
+En las últimas décadas la genómica evolutiva se ha convertido en un campo interdisciplinario de mucho
 interés. Este se enfoca en comprender cómo las características del genoma, desde la variación
 nucleotídica a la estructural, evolucionan tanto dentro de una especie como entre especies a lo largo
 del tiempo. Esta disciplina fusiona principios de la biología evolutiva con herramientas de la genómica
