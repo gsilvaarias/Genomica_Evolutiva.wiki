@@ -46,7 +46,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | --- |:---:| --- | --- | --- |
 | S1 | 7 y 9 Feb   | Introducción a diferentes tipos de datos genómicos y tecnologías de secuenciamiento | McCormack et al., 2013 | |
 | S2 | 14 y 16 Feb | [Introducción a UNIX y al cluster](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S1.-Comandos-b%C3%A1sicos-de-bash) | ejercicio | |
-| S3 | 21 y 23 Feb | [Ensamblado _de novo_](). Principios de pan-genómica | Golicz et al., 2019 | |
+| S3 | 21 y 23 Feb | [Ensamblado _de novo_](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S3.--de-novo-assembly). Principios de pan-genómica | Golicz et al., 2019 | |
 | S4 | 28 Feb y 1 Mar | [Procesamiento de datos genómicos de representación reducida - _de novo_](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S4.-Stacks-denovo) | Paris et al., 2017 | |
 
 - **MÓDULO 2** - Demografía y evolución neutral
