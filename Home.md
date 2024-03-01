@@ -78,7 +78,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | S15 | 22 y 24 May | Evolución de metabolismo secundário (Federico Roda) y trabajo en el proyecto | | |
 | S16 | 29 y 31 May | Entrega y Presentación de proyectos (10-15 min + 5 min preguntas) | | |
 
-### EVALUACIÓN
+### Evaluación
 Una evaluación por módulo que incluye asistencia, participación en clase y entrega de los ejercícios y
 preguntas de control de lectura. En el inicio de cada módulo, será aclarada la evaluación del módulo.
 Además, en el fin del semestre la escritura de un proyecto final. Cada módulo y el proyecto final
@@ -86,6 +86,6 @@ corresponderá a 20% del total de la calificación.
 *Importante tener en cuenta: en caso haya problemas con alguna entrega, por favor hablar con los
 profesores y mostrar documentos para la excusa lo antes posible.
 
-### PROYECTO
+### Proyecto
 Escribir una propuesta de investigación que utilize datos genómicos siguiendo el formato de
 [Colombia Biodiversa](https://www.faae.org.co/colombiabiodiversa/), sin límite de presupuesto. Seguir instrucciones de formato disponible [acá](https://www.faae.org.co/colombiabiodiversa/wp-content/uploads/2023/11/BasesBecasI2024-1.pdf).
