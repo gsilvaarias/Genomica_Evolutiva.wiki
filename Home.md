@@ -42,54 +42,41 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 
 - **MÓDULO 1** - Trabajando con genomas - ensamblaje y alineamiento
 
-S1 (7 y 9 Feb.) - Introducción a diferentes tipos de datos genómicos y tecnologías de
-secuenciamiento - McCormack et al., 2013
-
-S2 (14 y 16 Feb.) - Introducción a UNIX y al cluster - ejercicio
-
-S3 (21 y 23 Feb.) - Ensamblado de genomas. Principios de pan-genómica - Golicz et al., 2019 +
-preguntas para entregar
-
-S4 (28 Feb. y 1 Mar.) - Procesamiento de datos genómicos de representación reducida - _de novo_ -
-Paris et al., 2017 + preguntas para entregar
-
+| Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
+| --- |:---:| --- | --- | --- |
+| S1 | 7 y 9 Feb   | Introducción a diferentes tipos de datos genómicos y tecnologías de secuenciamiento | McCormack et al., 2013 | |
+| S2 | 14 y 16 Feb | [Introducción a UNIX y al cluster](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S1.-Comandos-b%C3%A1sicos-de-bash) | ejercicio | |
+| S3 | 21 y 23 Feb | [Ensamblado _de novo_](). Principios de pan-genómica | Golicz et al., 2019 | |
+| S4 | 28 Feb y 1 Mar | [Procesamiento de datos genómicos de representación reducida - _de novo_](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S4.-Stacks-denovo) | Paris et al., 2017 | |
 
 - **MÓDULO 2** - Demografía y evolución neutral
 
-S5 (6 y 8 Mar.) - ¿Qué es evolución neutral y para qué sirve? - Freeman 2005: Cap. 3 Genetic
-Analysis of Single Populations; Cisternas-Fuentes & Koski, 2024 + preguntas para entregar
-
-S6 (13 y 15 Mar.) - Patrones de diversidad y estructura genómica; estadísticas sumarias - Freeman
-2005: Cap. 4 Genetic Analysis of Multiple Populations + ejercício
-
-S7 (20 y 22 Mar.) - Métodos de inferencia demográfica con base en datos genómicos - Johri et al.,
-2022 + ejercicio
-
-_SEMANA SANTA (25-29 Mar.)_
-
-S8 (3 y 5 Abr.) - Ancestral recombination graphs y sus aplicaciones para la inferencia demográfica - Walton et al., 2019 o Lewansky et al., 2024 y ejercicio computador
+| Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
+| --- |:---:| --- | --- | --- |
+| S5 | 6 y 8 Mar | ¿Qué es evolución neutral y para qué sirve? | Freeman 2005: Cap. 3 Genetic Analysis of Single Populations; Cisternas-Fuentes & Koski, 2024 | |
+| S6 | 13 y 15 Mar | Patrones de diversidad y estructura genómica; estadísticas sumarias | Freeman 2005: Cap. 4 Genetic Analysis of Multiple Populations | |
+| S7 |20 y 22 Mar | Métodos de inferencia demográfica con base en datos genómicos | Johri et al., 2022 <br> ejercicio | |
+| _SEMANA SANTA_ | 25-29 Mar |
+| S8 |3 y 5 Abr | _Ancestral recombination graphs_ y sus aplicaciones para la inferencia demográfica | Walton et al., 2019 o Lewansky et al., 2024 y ejercicio computador | |
 
 - **MÓDULO 3** - Evolución adaptativa e identificación de genes candidatos
 
-S9 (10 y 12 Abr.) - Selección natural
-
-S10 (17 y 19 Abr.) - Inferencia de señales de selección natural I. Barridos genómicos
-
-**ENTREGA UN PÁRRAFO CON PRE-PROYECTO**
-
-S11 (24 y 26 Abr.) - Inferencia de señales de selección natural II. Análisis de asociación
-
-S12 (3 May.) - Simulación de escenarios evolutivos con selección (Slim)
+| Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
+| --- |:---:| --- | --- | --- |
+| S9  | 10 y 12 Abr | Selección natural | | |
+| S10 | 17 y 19 Abr | Inferencia de señales de selección natural I. Barridos genómicos | | |
+| **ENTREGA UN PÁRRAFO CON PRE-PROYECTO** | 21 Abr |
+| S11 | 24 y 26 Abr | Inferencia de señales de selección natural II. Análisis de asociación | | |
+| S12 | 3 May.      | Simulación de escenarios evolutivos con selección (Slim) | | |
 
 - **MÓDULO 4** - Delimitación de especies, hibridación y diversificación de linajes
 
-S13 (8 y 10 May) - Conceptos de especies y el contínuo de especiación
-
-S14 (15 y 17 May) - Filogenómica. Detección de señales de hibridización
-
-S15 (22 y 24 May) - Evolución de metabolismo secundário (Federico Roda) y trabajo en el proyecto
-
-S16 (29 y 31 May) - Entrega y Presentación de proyectos (10-15 min + 5 min preguntas)
+| Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
+| --- |:---:| --- | --- | --- |
+| S13 | 8 y 10 May  | Conceptos de especies y el contínuo de especiación | | |
+| S14 | 15 y 17 May | Filogenómica. Detección de señales de hibridización | | |
+| S15 | 22 y 24 May | Evolución de metabolismo secundário (Federico Roda) y trabajo en el proyecto | | |
+| S16 | 29 y 31 May | Entrega y Presentación de proyectos (10-15 min + 5 min preguntas) | | |
 
 ### EVALUACIÓN
 Una evaluación por módulo que incluye asistencia, participación en clase y entrega de los ejercícios y
