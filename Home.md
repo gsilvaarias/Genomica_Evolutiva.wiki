@@ -54,7 +54,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
 | --- |:---:| --- | --- | --- |
 | S5 | 6 y 8 Mar | ¿Qué es evolución neutral y para qué sirve? | Freeman 2005: Cap. 3 Genetic Analysis of Single Populations; Cisternas-Fuentes & Koski, 2024 | |
-| S6 | 13 y 15 Mar | Patrones de diversidad y estructura genómica; estadísticas sumarias | Freeman 2005: Cap. 4 Genetic Analysis of Multiple Populations | |
+| S6 | 13 y 15 Mar | Patrones de diversidad y [estructura genómica](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S6.Estructura_poblacional); estadísticas sumarias | Freeman 2005: Cap. 4 Genetic Analysis of Multiple Populations | |
 | S7 |20 y 22 Mar | Métodos de inferencia demográfica con base en datos genómicos | Johri et al., 2022 <br> ejercicio | |
 | _SEMANA SANTA_ | 25-29 Mar |
 | S8 |3 y 5 Abr | _Ancestral recombination graphs_ y sus aplicaciones para la inferencia demográfica | Walton et al., 2019 o Lewansky et al., 2024 y ejercicio computador | |
