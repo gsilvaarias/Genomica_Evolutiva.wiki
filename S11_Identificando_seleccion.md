@@ -27,13 +27,13 @@ La identidad de nuestros individuos y especies a las que pertenecen:
 | cydno/melpomene | *timareta*   | *thelxinoe*    | JM86      | H.tim.thx.JM86                  |
 
 
-![Arias et al., 2017](./Imagenes/Distribution-of-Heliconius-timareta-subspecies-In-general-H-timareta-subspecies-form.png)
+![Arias et al., 2017](https://github.com/gsilvaarias/GenEvo_2024-1/blob/main/Imagenes/Distribution-of-Heliconius-timareta-subspecies-In-general-H-timareta-subspecies-form.png)
 
 Ciertas regiones del genoma pueden mostrar procesos evolutivos interesantes. Vamos analisar el scaffold `Hmel218003o` que tiene el gen *optix* y estudiar las posibles diferencias.
 
 Ve a [ensembl.lepbase.org](http://ensembl.lepbase.org/index.html) y haz click sobre *Heliconius melpomene melpomene*, Hmel2.5.
 
-![McMillan et al. 2020 - DOI: 10.3389/fevo.2020.00221](./Imagenes/optix.jpg)
+![McMillan et al. 2020 - DOI: 10.3389/fevo.2020.00221](https://github.com/gsilvaarias/GenEvo_2024-1/blob/main/Imagenes/optix.jpg)
 
 Ejercício:
 1. [ ] Hacer un PCA
