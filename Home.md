@@ -64,7 +64,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
 | --- |:---:| --- | --- | --- |
 | S9  | 10 y 12 Abr | Selección natural | | |
-| S10 | 17 y 19 Abr | Inferencia de señales de selección natural I. Barridos genómicos | | |
+| S10 | 17 y 19 Abr | [Inferencia de señales de selección natural I. Barridos genómicos](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S11_Identificando_seleccion) | | |
 | **ENTREGA UN PÁRRAFO CON PRE-PROYECTO** | 21 Abr |
 | S11 | 24 y 26 Abr | Inferencia de señales de selección natural II. Análisis de asociación | | |
 | S12 | 3 May.      | Simulación de escenarios evolutivos con selección (Slim) | | |
