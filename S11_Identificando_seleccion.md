@@ -1,5 +1,5 @@
 # S11. Identificando loci bajo selección
-24 de mayo, 2024
+23 de mayo, 2024
 
 ### Instalar VCFTOOLS
 Para hacer el download, seguir las instrucciones:
