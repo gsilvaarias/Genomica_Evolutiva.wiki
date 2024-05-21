@@ -53,9 +53,9 @@ Existen estrategias robustas para medir diversidad genética que nos permiten co
 
 5. [ ] Responda: ¿Qué procesos pueden causar que algunas partes del genoma tengan más diversidad nucleotídica que otras en una población?
 
-#### Índice de fijación: F<sub>ST</sub>
+#### Índice de fijación: _F_<sub>ST</sub>
 
-El índice de fijación F<sub>ST</sub> es una medida de separación entre grupos de individuos. En teoría F<sub>ST</sub> varía entre 0 y 1 en donde 0 representa la ausencia de distancia genética entre poblaciones, mientras que 1 significa que las poblaciones están totalmente separadas.
+El índice de fijación _F_<sub>ST</sub> es una medida de separación entre grupos de individuos. En teoría _F_<sub>ST</sub> varía entre 0 y 1 en donde 0 representa la ausencia de distancia genética entre poblaciones, mientras que 1 significa que las poblaciones están totalmente separadas.
 
 La diferenciación entre poblaciones puede variar a lo largo del genoma; dos poblaciones pueden ser casi idénticas en una región y tener una fuerte diferenciación en otra. Las regiones del genoma con evidencia de divergencia fuerte son interesantes; podrían potencialmente albergar genes que permitan a las poblaciones adaptarse a diferentes ambientes,
 dependiendo de los alelos que tengan. En este caso la exploración de estos patrones a lo largo del genoma se vuelve interesante.
@@ -70,7 +70,7 @@ Utiliza `vcftools` con las opciones `--weir-fst-pop <archivo identidades>`. Revi
 Examina los archivos de texto que resultaron de estimar F<sub>ST</sub> por ventanas con `vcftools`.
 6. [ ] Responda: ¿Qué información tiene el archivo (número y contenido de filas, columnas y encabezado)?
 
-Graficar los resultados F<sub>ST</sub> es muy similar a como lo hicimos para π. Carga la librería `tidyverse` y los datos en `R`.
+Graficar los resultados _F_<sub>ST</sub> es muy similar a como lo hicimos para π. Carga la librería `tidyverse` y los datos en `R`.
 
 ```
     ### limpia el ambiente de trabajo
@@ -107,7 +107,7 @@ Responda:
 
 Existen muchísimos métodos para realizar pruebas de valores *outliers*. Algunos utilizan simulaciones coalescentes, otros utilizan la inferencia bayesiana para estimar la probabilidad posterior de que un SNP sea un valor atípico y, por lo tanto, esté supuestamente bajo selección.
 
-Sin embargo, la forma más sencilla de detectar valores atípicos es utilizar la distribución empírica de FST para buscar SNPS que superen un umbral arbitrario de diferenciación. Este método se ha utilizado bastante en la literatura, pero no está exento de advertencias. Normalmente, el umbral se fija en el percentil 95 o 99 de los datos empíricos.
+Sin embargo, la forma más sencilla de detectar valores atípicos es utilizar la distribución empírica de _F_<sub>ST</sub> para buscar SNPS que superen un umbral arbitrario de diferenciación. Este método se ha utilizado bastante en la literatura, pero no está exento de advertencias. Normalmente, el umbral se fija en el percentil 95 o 99 de los datos empíricos.
 
 Una vez más, podemos recurrir a R para hacerlo con bastante facilidad. En primer lugar, identifiquemos los umbrales de la distribución.
 
