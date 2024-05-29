@@ -71,7 +71,8 @@ Examina los archivos de texto que resultaron de estimar F<sub>ST</sub> por venta
 
 6. [ ] Responda: ¿Qué información tiene el archivo (número y contenido de filas, columnas y encabezado)?
 
-Graficar los resultados _F_<sub>ST</sub> es muy similar a como lo hicimos para π. Carga la librería `tidyverse` y los datos en `R`.
+Graficar los resultados _F_<sub>ST</sub>: 
+Carga la librería `tidyverse` y los datos en `R`.
 
 ```
     ### limpia el ambiente de trabajo
