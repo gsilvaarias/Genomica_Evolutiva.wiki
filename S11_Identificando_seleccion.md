@@ -1,5 +1,5 @@
 # S11. Identificando loci bajo selección
-23 de mayo, 2024
+29 de mayo, 2024
 
 ### Instalar VCFTOOLS
 Para hacer el download, seguir las instrucciones:
@@ -7,7 +7,7 @@ https://github.com/vcftools/vcftools
 
 ### Datos:
 
-Los datos están disponibles en: XXXX.
+Los datos están disponibles en Google Classroom.
 
 La identidad de nuestros individuos y especies a las que pertenecen:
 
