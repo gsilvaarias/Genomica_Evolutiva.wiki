@@ -1,4 +1,4 @@
-# S11. Identificando loci bajo selección
+# S11.1 Identificando loci bajo selección
 29 de mayo, 2024
 
 ### Instalar VCFTOOLS
