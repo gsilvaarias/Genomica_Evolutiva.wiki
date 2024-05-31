@@ -432,11 +432,11 @@ points(causal.set,
 
 - Ejercicio:
 
-[] Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
+1. [ ] Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
 
-[] Compare resultados de LFMM con la estrategia de análisis de _F_<sub>ST</sub> para sus datos simulados.
+2. [ ] Compare resultados de LFMM con la estrategia de análisis de _F_<sub>ST</sub> para sus datos simulados.
 
-[] **Extra. Solo para viciados**. Qué otros parámetros en el modelo afectan los resultados de análisis de asociación. Experimente el análisis variando algunos de estos.
+3. [ ] **Extra. Solo para viciados**. Qué otros parámetros en el modelo afectan los resultados de análisis de asociación. Experimente el análisis variando algunos de estos.
 
 
 
