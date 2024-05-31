@@ -346,12 +346,12 @@ axis(1, at = 1:length(bp$order),
      labels = bp$order, las=1,
      cex.axis = .4)
 ```
-**Nota:** El objeto bp le muestra el orden de los individuos en el archivo vcf con respecto a la población a la que pertenecen (p1 y p2).
+**Nota:** El objeto `bp` le muestra el orden de los individuos en el archivo vcf con respecto a la población a la que pertenecen (p1 y p2).
 
 
 ### 3.3. (Bonus) Exploración del genoma para la selección: pruebas de diferenciación de poblaciones
 
-Los enfoques comunes para detectar loci atípicos de un fondo genómico se centran en los valores extremos del índice de fijación, FST, entre loci. La función `snmf()` puede calcular índices de fijación cuando la población es genéticamente continua, cuando es difícil predefinir subpoblaciones y en presencia de individuos mezclados en la muestra (Martins et al., 2016). En el enfoque snmf, los estadísticos de diferenciación de la población se calculan a partir de coeficientes de ancestría obtenidos de un objeto snmf, y se devuelven valores p para todos los loci.
+Los enfoques comunes para detectar loci atípicos de un fondo genómico se centran en los valores extremos del índice de fijación, _F_<sub>ST</sub>, entre loci. La función `snmf()` puede calcular índices de fijación cuando la población es genéticamente continua, cuando es difícil predefinir subpoblaciones y en presencia de individuos mezclados en la muestra (Martins et al., 2016). En el enfoque snmf, los estadísticos de diferenciación de la población se calculan a partir de coeficientes de ancestría obtenidos de un objeto snmf, y se devuelven valores p para todos los loci.
 
 ```r
 p = snmf.pvalues(SNP.snmf,
@@ -431,7 +431,7 @@ points(causal.set,
 - Ejercicio:
 
 Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
-Compare resultados de LFMM con la estrategia de análisis de FST para sus datos simulados
+Compare resultados de LFMM con la estrategia de análisis de _F_<sub>ST</sub> para sus datos simulados
 
 
 
