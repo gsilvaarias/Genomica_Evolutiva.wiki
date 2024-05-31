@@ -291,7 +291,7 @@ El paquete LEA de R implementa dos enfoques clásicos para la estimación de la 
 vcf2lfmm("out_10QTL.vcf", force = TRUE)
 ```
 
-- Eliminar loci con alelos fijados para el PCA. 
+- Eliminar loci con alelos fijados (solo para el PCA). 
 
 ```r
 SNP_data <- read.table("out_10QTL.lfmm", sep = " ")
@@ -317,19 +317,21 @@ plot(SNP.tw$percentage, pch = 19, col = "darkblue", cex = .8)
 El paquete LEA incluye la función `snmf()` de **R** que estima los coeficientes de mezcla individuales a partir de la matriz genotípica (Frichot et al., 2014). La función proporciona resultados muy parecidos a los de programas de agrupación bayesiana como STRUCTURE (Pritchard et al., 2000; François y Durand, 2010). Suponiendo K poblaciones ancestrales, la función `snmf()` calcula estimaciones por mínimos cuadrados de proporciones de ascendencia y frecuencias alélicas ancestrales (Frichot et al., 2014).
 
 ```r
-SNP.snmf = snmf("out_10QTL_fix.lfmm",
+SNP.snmf = snmf("out_10QTL.lfmm",
                K = 1:5,
                entropy = TRUE,
                repetitions = 2,
                project = "new")
 ```
 
-- Graficar el criterio de entropía cruzada para todas las ejecuciones de snmf.
+- Graficar los datos de criterio de entropía cruzada para todas las ejecuciones de snmf.
 
 ```r
 plot(SNP.snmf, col = "blue", pch = 19, cex = 1.2)
 ```
-El criterio de entropía ayuda a elegir el número de poblaciones ancestrales que mejor explica los datos genotípicos (Alexander y Lange, 2011; Frichot et al., 2014). Aquí tenemos un claro mínimo en K = 2, lo que sugiere 2 grupos genéticos en los datos. A menudo, el gráfico muestra un patrón menos claro, y elegir el punto "codo" puede ser un buen enfoque. El número de poblaciones ancestrales está estrechamente relacionado con el número de componentes principales de los datos genómicos. Ambos números pueden ayudar a determinar el número de factores latentes al corregir los efectos de confusión debidos a la estructura de la población en los análisis de asociación con **lfmm**.
+El criterio de entropía ayuda a elegir el número de poblaciones ancestrales que mejor explica los datos genotípicos (Alexander y Lange, 2011; Frichot et al., 2014). 
+
+Aquí tenemos un claro mínimo en K = 2, lo que sugiere 2 grupos genéticos en los datos. A menudo, el gráfico muestra un patrón menos claro, y elegir el punto "codo" puede ser un buen enfoque. El número de poblaciones ancestrales está estrechamente relacionado con el número de componentes principales de los datos genómicos. Ambos números pueden ayudar a determinar el número de factores latentes al corregir los efectos de confusión debidos a la estructura de la población en los análisis de asociación con **lfmm**.
 
 - Seleccionar la mejor ejecución para K = 2 grupos
 
