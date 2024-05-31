@@ -133,7 +133,7 @@ Ahora podemos graficar por *outliers* :)
 
 
 # S11.2 Identificando loci bajo selección mediante análisis de asociación
-
+29 de mayo, 2024
 
 ## 1. Datos para la práctica
 
