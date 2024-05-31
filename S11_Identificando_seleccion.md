@@ -256,7 +256,7 @@ Los LFMM se pueden implementar en los paquetes de **R** *lfmm*, *LEA* (Frichot e
 
 -> Para instalar la última versión de lfmm, utilice el repositorio de github. Adicionalmente utilizaremos el paquete *LEA* para hacer una análisis de estructura genética que permita decidir el número de *factores latentes* en el LFMM.
 
-```{r}
+```r
 ## Para que los siguientes comandos funcionen correctamente 
 ## asegúrese de tener instalados los paquetes devtools y BiocManager.
 
@@ -274,7 +274,7 @@ BiocManager::install("qvalue")
 ```
 
 ## 2. Cargar los paquetes
-```{r}
+```r
 library(lfmm)
 library(LEA)
 library(vcfR)
