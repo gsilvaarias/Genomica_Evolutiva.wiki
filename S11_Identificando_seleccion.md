@@ -1,5 +1,5 @@
 # S11. Identificando loci bajo selección
-23 de mayo, 2024
+29 de mayo, 2024
 
 ### Instalar VCFTOOLS
 Para hacer el download, seguir las instrucciones:
@@ -7,7 +7,7 @@ https://github.com/vcftools/vcftools
 
 ### Datos:
 
-Los datos están disponibles en: XXXX.
+Los datos están disponibles en Google Classroom.
 
 La identidad de nuestros individuos y especies a las que pertenecen:
 
@@ -68,9 +68,11 @@ Utiliza `vcftools` con las opciones `--weir-fst-pop <archivo identidades>`. Revi
 
 **Examine y graficar los resultados:**
 Examina los archivos de texto que resultaron de estimar F<sub>ST</sub> por ventanas con `vcftools`.
+
 6. [ ] Responda: ¿Qué información tiene el archivo (número y contenido de filas, columnas y encabezado)?
 
-Graficar los resultados _F_<sub>ST</sub> es muy similar a como lo hicimos para π. Carga la librería `tidyverse` y los datos en `R`.
+Graficar los resultados _F_<sub>ST</sub>: 
+Carga la librería `tidyverse` y los datos en `R`.
 
 ```
     ### limpia el ambiente de trabajo
@@ -100,6 +102,7 @@ Graficar los resultados _F_<sub>ST</sub> es muy similar a como lo hicimos para �
 ```
 
 Responda:
+
 7. [ ] ¿Puedes observar algún patrón?
 8. [ ] Calcula versiones del estimado usando ventanas más grandes y más pequeñas a lo largo de `Hmel218003o`, usa por lo menos otros dos tamaños de ventana. ¿Qué observas cuando cambias el tamaño de ventana?
 
