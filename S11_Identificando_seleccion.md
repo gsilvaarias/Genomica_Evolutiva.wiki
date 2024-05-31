@@ -302,6 +302,7 @@ write.table(SNP_data, "out_10QTL_fix.lfmm", sep = " ",
 
 ### 3.1. PCA
 
+Analice el "screeplot" del porcentaje de varianza explicado por cada componente del PCA de los datos genéticos. El punto de quiebre es indicador del número de grupos genéticos (cluster) principales en los datos.
 ```r
 SNP.pca = pca("out_10QTL_fix.lfmm", scale = TRUE)
 SNP.tw = tracy.widom(SNP.pca)
