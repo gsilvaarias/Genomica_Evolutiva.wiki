@@ -126,3 +126,312 @@ fst_site %>% group_by(outlier) %>% tally()
 Ahora podemos graficar por *outliers* :)
 
 9. [ ] ¿Qué conclusiones podemos obtener de este análisis de *outlier*?
+
+
+
+# S11.2 Identificando loci bajo selección mediante análisis de asociación
+
+
+## 1. Datos para la práctica
+
+Esta práctica la realizaremos con datos simulados utilizando el programa [SLiM](https://messerlab.org/slim/). Específicamente realizaremos simulaciones de un modelo de dos poblaciones con flujo genético limitado. Estas dos poblaciones evolucionan bajo diferentes condiciones dando lugar a selección direccional hacia diferentes óptimos. Las dos condiciones seleccionan diferentes fenotipos, determinados por el efecto aditivo de múltiples loci. 
+
+En esta simulación podemos definir exactamente el número de loci que determinan el rasgo fenotípico bajo selección. Este diseño, con un número fijo de loci de tamaños de efecto discretos, es común para los modelos de rasgos cuantitativos (QTL), por lo que vale la pena explorar este escenario evolutivo. Esta simulación está basada en la receta 13.3 del [manual de SLiM](https://github.com/MesserLab/SLiM/releases/download/v4.2.2/SLiM_Manual.pdf), para ver mas detalles del modelo puedes consultar la página 256.
+
+- Abre `SLiMgui` en tu computador y copia el siguiente código en la ventana `Input Commands`
+```c
+// Keywords: migration, dispersal, QTL, quantitative trait loci
+
+initialize() {
+  initializeMutationRate(1e-6);
+  
+  // neutral mutations in non-coding regions
+  initializeMutationType("m1", 0.5, "f", 0.0);
+  initializeGenomicElementType("g1", m1, 1.0);
+  
+  // mutations representing alleles in QTLs
+  scriptForQTLs = "if (runif(1) < 0.5) -1; else 1;";
+  initializeMutationType("m2", 0.5, "s", scriptForQTLs);
+  initializeGenomicElementType("g2", m2, 1.0);
+  m2.convertToSubstitution = F;
+  m2.mutationStackPolicy = "l";
+  
+  // set up our chromosome: 10 QTLs, surrounded by neutral regions
+  defineConstant("C", 10);    // number of QTLs
+  defineConstant("W", 1000);  // size of neutral buffer on each side
+  pos = 0;
+  q = NULL;
+  
+  for (i in 1:C)
+  {
+    initializeGenomicElement(g1, pos, pos + W-1);
+    pos = pos + W;
+    
+    initializeGenomicElement(g2, pos, pos);
+    q = c(q, pos);
+    pos = pos + 1;
+    
+    initializeGenomicElement(g1, pos, pos + W-1);
+    pos = pos + W;
+  }
+  
+  defineConstant("Q", q);     // remember our QTL positions
+  
+  // we want the QTLs to be unlinked; build a recombination map for that
+  rates = c(rep(c(1e-8, 0.5), C-1), 1e-8);
+  ends = (repEach(Q + W, 2) + rep(c(0,1), C))[0:(C*2 - 2)];
+  initializeRecombinationRate(rates, ends);
+}
+1 late() {
+  sim.addSubpop("p1", 500);
+  sim.addSubpop("p2", 500);
+  
+  // set up migration; comment these out for zero gene flow
+  p1.setMigrationRates(p2, 0.01);
+  p2.setMigrationRates(p1, 0.01);
+  
+  // optional: give m2 mutations to everyone, as standing variation
+  g = sim.subpopulations.genomes;
+  
+  for (q in Q)
+  {
+    isPlus = asLogical(rbinom(size(g), 1, 0.5));
+    g[isPlus].addNewMutation(m2, 1.0, q);
+    g[!isPlus].addNewMutation(m2, -1.0, q);
+  }
+}
+mutationEffect(m2) { return 1.0; }
+1: late() {
+  // evaluate and save the additive effects of QTLs
+  for (subpop in c(p1,p2))
+  {
+    inds = subpop.individuals;
+    phenotype = inds.sumOfMutationsOfType(m2);
+    optimum = (subpop == p1 ? 10.0 else -10.0);
+    inds.fitnessScaling = 1.0 + dnorm(optimum - phenotype, 0.0, 5.0);
+    inds.tagF = phenotype;
+  }
+}
+mateChoice() {
+  phenotype = individual.tagF;
+  others = sourceSubpop.individuals.tagF;
+  return weights * dnorm(others, phenotype, 5.0);
+
+}
+2001 early() {
+  // sample 50 individuals
+  allIndividuals = sim.subpopulations.individuals;
+  sampledIndividuals = sample(allIndividuals, 50);
+    
+  // Output population additive QTL-based phenotypes
+  cat("Phenotypes -->" + "\n");
+  cat(sampledIndividuals.tagF + ",");
+  cat("\n" + "------------" + "\n");
+  
+  // Output QTL positions
+  cat("Mutations positions -->" + "\n");
+  cat(Q);
+  cat("\n" + "------------" + "\n");
+  
+  // output vcf
+  cat("Output sampled genomes in VCF format  -->" + "\n");
+  g = sampledIndividuals.genomes;
+  g.outputVCF(simplifyNucleotides=F);
+}
+```
+Luego de correr la simulación va a aparecer en la ventana `Run Output` el texto con los datos fenotípicos, las posiciones de cada QTL y los datos genómicos simulados en formato **vcf**. Copia el fragmento de datos genómicos en un archivo de texto y guárdalo en tu carpeta de trabajo (en este tutorial asumiremos que tu archivo vcf se llama `out_10QTL.vcf`). 
+**Importante:** Revisa que el archivo vcf mantenga el formato de separación de campos por tabulaciones.
+
+
+
+
+## Análisis de asociación con Modelos Mixtos de Factores Latentes
+
+Los modelos mixtos de factores latentes (LFMM, de Latent Fator Mixed Models) pertenecen a una amplia clase de modelos estadísticos de regresión que permiten probar asociaciones entre un conjunto multidimensional de variables de respuesta y un conjunto de variables de interés. Las variables de respuesta pueden incluir genotipos, niveles de metilación, niveles de expresión génica para n individuos. Las variables explicativas pueden representar la exposición ambiental o rasgos fenotípicos. Entonces son útiles en estudios de asociación incluyendo GWAS y GEA. Además los LFMM incluyen variables no observadas, denominadas *factores latentes*, que corrigen el modelo de los efectos de confusión debidos a la estructura de la población, entre otras posibles causas ocultas. 
+
+Los LFMM se pueden implementar en los paquetes de **R** *lfmm*, *LEA* (Frichot et al. 2013), *sva* (Leek y Storey 2007) y *cate* (Wang et al. 2017). En este tutorial utilizaremos el paquete *lfmm*.
+
+-> Para instalar la última versión de lfmm, utilice el repositorio de github. Adicionalmente utilizaremos el paquete *LEA* para hacer una análisis de estructura genética que permita decidir el número de *factores latentes* en el LFMM.
+
+```{r}
+## Para que los siguientes comandos funcionen correctamente 
+## asegúrese de tener instalados los paquetes devtools y BiocManager.
+
+## En caso que no estén instalados, puede instalarlos desde CRAN con los comandos:
+## install.packages("devtools") 
+## install.packages("BiocManager")
+
+## En algunos casos el paquete foreach debe ser instalado antes de lfmm
+install.packages("foreach")
+
+devtools::install_github("bcm-uga/lfmm", dependencies = T)
+devtools::install_github(repo="knausb/vcfR", dependencies = T)
+BiocManager::install("LEA")
+BiocManager::install("qvalue")
+```
+
+## 2. Cargar los paquetes
+```{r}
+library(lfmm)
+library(LEA)
+library(vcfR)
+library(qvalue)
+```
+
+## 3. Análisis de estructura poblacional con LEA.
+
+El paquete LEA de R implementa dos enfoques clásicos para la estimación de la estructura genética de la población: el análisis de componentes principales `pca` y el análisis de mezcla (admixture) utilizando la factorización de matrices no negativas dispersas `snmf`.
+
+- Convertir el formato de los datos genómicos de VCF a lfmm.
+
+```r
+vcf2lfmm("out_10QTL.vcf", force = TRUE)
+```
+
+- Eliminar loci con alelos fijados para el PCA. 
+
+```r
+SNP_data <- read.table("out_10QTL.lfmm", sep = " ")
+SNP_data <- SNP_data[vapply(SNP_data, function(x) length(unique(x)) > 1, logical(1L))]
+write.table(SNP_data, "out_10QTL_fix.lfmm", sep = " ",
+            col.names = F, row.names = F, quote = F)
+```
+
+### 3.1. PCA
+
+```r
+SNP.pca = pca("out_10QTL_fix.lfmm", scale = TRUE)
+SNP.tw = tracy.widom(SNP.pca)
+
+# plot the percentage of variance explained by each component
+plot(SNP.tw$percentage, pch = 19, col = "darkblue", cex = .8)
+```
+
+
+### 3.2 SNMF
+
+El paquete LEA incluye la función `snmf()` de **R** que estima los coeficientes de mezcla individuales a partir de la matriz genotípica (Frichot et al., 2014). La función proporciona resultados muy parecidos a los de programas de agrupación bayesiana como STRUCTURE (Pritchard et al., 2000; François y Durand, 2010). Suponiendo K poblaciones ancestrales, la función `snmf()` calcula estimaciones por mínimos cuadrados de proporciones de ascendencia y frecuencias alélicas ancestrales (Frichot et al., 2014).
+
+```r
+SNP.snmf = snmf("out_10QTL_fix.lfmm",
+               K = 1:5,
+               entropy = TRUE,
+               repetitions = 2,
+               project = "new")
+```
+
+- Graficar el criterio de entropía cruzada para todas las ejecuciones de snmf
+
+```r
+plot(SNP.snmf, col = "blue", pch = 19, cex = 1.2)
+```
+
+- Seleccionar la mejor ejecución para K = 2 grupos
+
+```r
+best = which.min(cross.entropy(SNP.snmf, K = 2))
+
+my.colors <- c("tomato", "lightblue")
+
+barchart(SNP.snmf, K = 2, run = best,
+         border = NA, space = 0,
+         col = my.colors,
+         xlab = "Individuals",
+         ylab = "Ancestry proportions",
+         main = "Ancestry matrix") -> bp
+axis(1, at = 1:length(bp$order),
+     labels = bp$order, las=1,
+     cex.axis = .4)
+```
+**Nota:** El objeto bp le muestra el orden de los individuos en el archivo vcf con respecto a la población a la que pertenecen (p1 y p2).
+
+
+### 3.3. (Bonus) Exploración del genoma para la selección: pruebas de diferenciación de poblaciones
+
+Los enfoques comunes para detectar loci atípicos de un fondo genómico se centran en los valores extremos del índice de fijación, FST, entre loci. La función `snmf()` puede calcular índices de fijación cuando la población es genéticamente continua, cuando es difícil predefinir subpoblaciones y en presencia de individuos mezclados en la muestra (Martins et al., 2016). En el enfoque snmf, los estadísticos de diferenciación de la población se calculan a partir de coeficientes de ancestría obtenidos de un objeto snmf, y se devuelven valores p para todos los loci.
+
+```r
+p = snmf.pvalues(SNP.snmf,
+                 entropy = TRUE,
+                 ploidy = 2,
+                 K = 2)
+pvalues = p$pvalues
+par(mfrow = c(2,1))
+hist(pvalues, col = "orange")
+plot(-log10(pvalues), pch = 19, col = "blue", cex = .5)
+```
+
+## 4. LFMM
+
+El paquete R contiene dos funciones principales para estimar los parámetros de los LFMM: *ridge_lfmm* y *lasso_lfmm*. Las estimaciones ridge se basan en la minimización de un problema de mínimos cuadrados regularizados con una penalización L2. 
+
+```r
+SNP.data <- read.vcfR("out_10QTL.vcf")
+SNP.data <- extract.gt(SNP.data, element = 'GT', as.numeric = TRUE)
+SNP.data <- as.data.frame(t(SNP.data))
+```
+
+### 4.1. Estimación Ridge
+
+Copie los datos de los fenotipos simulados en SLiM en el vector "phenotype" (los datos suministrados abajo son solo de ejemplo).
+```r
+phenotype <- c(8.0, 8.0, -12.0, -12.0, 8.0, -12.0, 8.0, 6.0, 8.0, 8.0, -12.0, -12.0, -12.0, -12.0, -12.0, 8.0, 8.0, 8.0, 8.0, 8.0, -12.0, -12.0, 8.0, 8.0, -12.0, -12.0, -12.0, -12.0, -12.0, 8.0, 8.0, 8.0, -12.0, -12.0, 8.0, 8.0, -12.0, 8.0, -12.0, 8.0, 8.0, -12.0, -12.0, -12.0, -12.0, -12.0, 8.0, 8.0, 8.0, 8.0)
+
+SNP.lfmm.ridge <- lfmm_ridge(Y = SNP.data, 
+                             X = phenotype,
+                             K = 2)
+
+## Perform association testing using the fitted model:
+SNP.pv <- lfmm_test(Y = SNP.data, 
+                X = phenotype, 
+                lfmm = SNP.lfmm.ridge, 
+                calibrate = "gif")
+```
+
+- Realice los histogramas de los valores p y p-ajustados:
+
+```r
+hist(SNP.pv$pvalue[,1], main="Unadjusted p-values")        
+hist(SNP.pv$calibrated.pvalue[,1], main="Adjusted p-values")
+```
+
+- Calcule el número de SNP con FDR < 0.01%
+
+```r
+SNP.qv <- qvalue(SNP.pv$calibrated.pvalue)$qvalues
+length(which(SNP.qv < 0.0001)) ## 
+```
+
+- Obtenga la lista de SNP con FDR < 0.01%
+
+```r
+sapply(strsplit(colnames(SNP.data)[which(SNP.qv < 0.0001)], "_"), `[`, 2) 
+```
+
+- Realice el Manhattan plot
+
+```r
+causal.set <- which(SNP.qv < 0.0001)
+
+plot(-log10(SNP.qv),
+     pch = 19,
+     cex = .3,
+     xlab = "SNP", ylab = "-Log q-value",
+     col = "grey")
+
+points(causal.set, 
+       -log10(SNP.qv)[causal.set], 
+       type = "h", 
+        col = "blue")
+```
+
+- Ejercicio:
+
+Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
+Compare resultados de LFMM con la estrategia de análisis de FST para sus datos simulados
+
+
+
+
+
+
