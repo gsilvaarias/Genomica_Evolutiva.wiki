@@ -239,10 +239,10 @@ mateChoice() {
   // output vcf
   cat("Output sampled genomes in VCF format  -->" + "\n");
   g = sampledIndividuals.genomes;
-  g.outputVCF(simplifyNucleotides=F);
+  g.outputVCF(filePath = "./out_10QTL.vcf");
 }
 ```
-Luego de correr la simulación va a aparecer en la ventana `Run Output` el texto con los datos fenotípicos, las posiciones de cada QTL y los datos genómicos simulados en formato **vcf**. Copia el fragmento de datos genómicos en un archivo de texto y guárdalo en tu carpeta de trabajo (en este tutorial asumiremos que tu archivo vcf se llama `out_10QTL.vcf`). 
+Luego de correr la simulación va a aparecer en la ventana `Run Output` el texto con los datos fenotípicos y las posiciones de cada QTL (en este tutorial asumiremos que tu archivo vcf se llama `out_10QTL.vcf`). 
 **Importante:** Revisa que el archivo vcf mantenga el formato de separación de campos por tabulaciones.
 
 
