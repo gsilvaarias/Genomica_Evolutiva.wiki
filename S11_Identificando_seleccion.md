@@ -324,11 +324,12 @@ SNP.snmf = snmf("out_10QTL_fix.lfmm",
                project = "new")
 ```
 
-- Graficar el criterio de entropía cruzada para todas las ejecuciones de snmf
+- Graficar el criterio de entropía cruzada para todas las ejecuciones de snmf.
 
 ```r
 plot(SNP.snmf, col = "blue", pch = 19, cex = 1.2)
 ```
+El criterio de entropía ayuda a elegir el número de poblaciones ancestrales que mejor explica los datos genotípicos (Alexander y Lange, 2011; Frichot et al., 2014). Aquí tenemos un claro mínimo en K = 2, lo que sugiere 2 grupos genéticos en los datos. A menudo, el gráfico muestra un patrón menos claro, y elegir el punto "codo" puede ser un buen enfoque. El número de poblaciones ancestrales está estrechamente relacionado con el número de componentes principales de los datos genómicos. Ambos números pueden ayudar a determinar el número de factores latentes al corregir los efectos de confusión debidos a la estructura de la población en los análisis de asociación con **lfmm**.
 
 - Seleccionar la mejor ejecución para K = 2 grupos
 
@@ -431,8 +432,11 @@ points(causal.set,
 
 - Ejercicio:
 
-Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
-Compare resultados de LFMM con la estrategia de análisis de _F_<sub>ST</sub> para sus datos simulados
+[] Realice el análisis de asociación Fenotipo-Genotipo con LFMM variando el número de QTL en la simulación de SLiM (ejemplo 10 y 100 QTLs). Analice y discute los resultados. 
+
+[] Compare resultados de LFMM con la estrategia de análisis de _F_<sub>ST</sub> para sus datos simulados.
+
+[] **Extra. Solo para viciados**. Qué otros parámetros en el modelo afectan los resultados de análisis de asociación. Experimente el análisis variando algunos de estos.
 
 
 
