@@ -1,8 +1,8 @@
-### Bienvenides a la wiki del curso **Genómica Evolutiva 2024**.
+### Bienvenides a la wiki del curso **Genómica Evolutiva 2025**.
 
 Este curso es ofrecido para los programas de posgrado en Ciencias - Biología de la Universidad Nacional de Colombia y dirigido por la prof. Andréa Tonolli y el prof. Gustavo A. Silva. 
 
-Horario: Miércoles y Viernes 7-9am
+Horario: Miércoles y Viernes 9-11am
 Lugar: Sala de Cómputo 210 Biología Edificio 421
 
 ### Descripción del curso
@@ -45,7 +45,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | Semana | Fechas | Tema | Artículo(s)/Taller | Presentaciones |
 | --- |:---:| --- | --- | --- |
 | S1 | 7 y 9 Feb   | Introducción a diferentes tipos de datos genómicos y tecnologías de secuenciamiento | McCormack et al., 2013 | |
-| S2 | 14 y 16 Feb | [Introducción a UNIX y al cluster](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S1.-Comandos-b%C3%A1sicos-de-bash) | ejercicio | |
+| S2 | 14 y 16 Feb | [Introducción a UNIX y al cluster](https://github.com/gsilvaarias/Genomica_Evolutiva/wiki/S1.-Comandos-b%C3%A1sicos-de-bash) | ejercicio | |
 | S3 | 21 y 23 Feb | [Ensamblado _de novo_](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S3.--de-novo-assembly). Principios de pan-genómica | Golicz et al., 2019 | |
 | S4 | 28 Feb y 1 Mar | [Procesamiento de datos genómicos de representación reducida - _de novo_](https://github.com/gsilvaarias/GenEvo_2024-1/wiki/S4.-Stacks-denovo) | Paris et al., 2017 | |
 
