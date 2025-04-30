@@ -1,4 +1,4 @@
-### Bienvenides a la wiki del curso **Genómica Evolutiva**.
+### Bienvenidas/os a la wiki del curso **Genómica Evolutiva**.
 
 Este curso es ofrecido para los programas de posgrado en Ciencias - Biología de la Universidad Nacional de Colombia y dirigido por la prof. Andréa Tonolli y el prof. Gustavo A. Silva. 
 
