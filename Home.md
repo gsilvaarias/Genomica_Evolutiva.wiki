@@ -67,7 +67,7 @@ El curso se dividirá en 4 módulos de 4 semanas cada uno:
 | S10 | 17 y 19 Abr | Inferencia de señales de selección natural I. Barridos genómicos | | |
 | **ENTREGA UN PÁRRAFO CON PRE-PROYECTO** | 21 Abr |
 | S11 | 24 y 26 Abr | Inferencia de señales de selección natural II. Análisis de asociación | | |
-| S12 | 3 May.      | [Simulación de escenarios evolutivos con selección (Slim)]() | | |
+| S12 | 3 May.      | [Simulación de escenarios evolutivos con selección (Slim)](https://github.com/gsilvaarias/Genomica_Evolutiva/wiki/S12.Simulaci%C3%B3n-de-Modelos-con-SLiM) | | |
 
 - **MÓDULO 4** - Delimitación de especies, hibridación y diversificación de linajes
 
