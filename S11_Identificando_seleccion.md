@@ -1,4 +1,4 @@
-# S11 Simulación de Modelos con SLiM
+# Simulación de Modelos con SLiM
 25 de junio, 2025
 
 ## 1. Introducción: ¿Por qué simular la evolución? ¿Qué es SLiM?
